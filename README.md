@@ -34,7 +34,8 @@ wolof-njaay-neena-web/
 ├── config.js               # App ID OneSignal (notifications)
 ├── push/onesignal/         # Service worker des notifications
 ├── scripts/envoyer_leebu.py  # Envoi quotidien du léebu
-├── .github/workflows/      # Tâche planifiée (9h Dakar)
+├── scripts/build-public.js # Copie les fichiers du site dans public/ (Render)
+├── package.json, serve.json  # Démarrage et sécurité du serveur sur Render
 ├── css/
 │   └── styles.css
 ├── js/
@@ -48,6 +49,14 @@ wolof-njaay-neena-web/
 ├── LICENSE
 └── README.md
 ```
+
+## ☁️ Déployer sur Render
+
+Le site est en ligne sur Render (« Web Service », commande de démarrage `yarn start`).
+
+- `yarn start` copie **uniquement** les fichiers de l'application dans `public/` (liste dans `scripts/build-public.js`), puis sert ce dossier. `.git`, `node_modules`, les scripts et la configuration ne sont donc jamais accessibles depuis le site. Un nouveau fichier ou dossier utile à l'app doit être ajouté à cette liste.
+- `serve.json` ajoute les protections du navigateur (Content-Security-Policy, interdiction d'afficher le site dans une autre page, etc.). Pour utiliser un nouveau service externe (police, script…), ajoutez son adresse dans la `Content-Security-Policy`.
+- Tester en local : `yarn install` puis `yarn start`, et ouvrez http://localhost:3000.
 
 ## 🚀 Déployer sur GitHub Pages
 
@@ -112,6 +121,10 @@ Trois formats au choix, tous en 1080 px de large :
 **Partager** ouvre le menu natif du téléphone ; **Enregistrer** télécharge le PNG. Le bandeau est dans `assets/kente-band.jpg` et les polices dans `assets/fonts/` : remplacez-les pour changer le style.
 
 ## 🔔 Notification quotidienne du léebu
+
+**Sans configuration** (comportement actuel) : la carte « Rappel quotidien » de l'accueil permet à chacun d'activer un rappel créé par le téléphone lui-même, sans serveur. Sur Android (app installée), le léebu du jour arrive environ une fois par jour, même app fermée ; ailleurs, à la première ouverture de la journée.
+
+**Avec OneSignal** (envoi à 9h pile, iPhone compris) : suivez les étapes ci-dessous. Le fichier de tâche GitHub Actions (`.github/workflows/`) n'est pas encore dans le dépôt : il faut le créer pour que l'envoi automatique fonctionne.
 
 Chaque jour à 9h (heure de Dakar), les abonnés reçoivent le léebu du jour, **le même** que dans l'application. Un toucher sur la notification ouvre l'app. Le principe : OneSignal (gratuit) gère les abonnés, et une tâche GitHub Actions envoie le message.
 
