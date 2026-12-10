@@ -39,7 +39,8 @@ wolof-njaay-neena-web/
 ├── css/
 │   └── styles.css
 ├── js/
-│   └── app.js              # Toute la logique (citations, favoris, partage, image)
+│   ├── app.js              # Toute la logique (citations, favoris, partage, image)
+│   └── effets3d.js         # Scène 3D animée, carte inclinable, retournement
 ├── data/
 │   └── citations.json      # 2 763 léebu (nettoyés, dédupliqués)
 ├── assets/

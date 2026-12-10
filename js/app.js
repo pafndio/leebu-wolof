@@ -359,6 +359,7 @@
         buzz(12);
         setTimeout(function () {
           setCurrent(pickRandomUnseen());
+          if (window.Effets3D) window.Effets3D.pulse();
           card.style.transition = "none";
           card.style.transform = "translateX(" + (-dir * 60) + "px)";
           void card.offsetWidth;
@@ -1117,7 +1118,8 @@
     $("#btn-new").addEventListener("click", function () {
       buzz(10);
       var c = pickRandomUnseen();
-      setCurrent(c);
+      if (window.Effets3D) window.Effets3D.flipCard(function () { setCurrent(c); });
+      else setCurrent(c);
     });
     $("#btn-copy").addEventListener("click", copyCurrent);
     $("#btn-share").addEventListener("click", shareTextCurrent);

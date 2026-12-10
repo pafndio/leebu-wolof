@@ -773,3 +773,175 @@ body.sheet-open { overflow: hidden; }
 }
 .btn-main { border: none; background: var(--saffron); color: var(--night-3); }
 .btn-alt { border: 1px solid var(--line-on-dark); background: none; color: var(--cream-text); }
+
+/* ========================================================================
+   Effets 3D (voir js/effets3d.js)
+   ======================================================================== */
+
+/* Scène de fond animée : sous l'application, au-dessus de la texture tissée */
+.scene-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Lueur chaude en haut de l'écran, derrière le soleil de points */
+body.has-3d::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(227, 162, 60, 0.14), transparent 60%),
+    radial-gradient(90% 50% at 50% 110%, rgba(47, 93, 80, 0.28), transparent 70%);
+}
+
+/* Sur grand écran, la colonne laisse voir la scène */
+@media (min-width: 560px) {
+  body.has-3d .app {
+    background: rgba(28, 43, 51, 0.55);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* Carte du jour : scène en perspective, inclinaison, profondeur, reflet */
+.card-stage {
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+
+.card-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  --gx: 50%;
+  --gy: 30%;
+}
+
+/* En 3D, Chrome ne coupe plus le contenu aux coins arrondis : clip-path s'en charge.
+   L'ombre, qui serait coupée elle aussi, passe sur un calque juste derrière la carte. */
+.card-tilt .citation-card {
+  clip-path: inset(0 round var(--radius-card));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+}
+.card-tilt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  transform: translateZ(-1px);
+  box-shadow:
+    0 24px 50px -12px rgba(5, 10, 12, 0.65),
+    0 8px 18px rgba(5, 10, 12, 0.3);
+}
+
+/* Deuxième carte, en retrait : donne l'épaisseur d'un paquet de cartes */
+.card-depth {
+  position: absolute;
+  inset: 14px 12px -12px;
+  border-radius: var(--radius-card);
+  transform: translateZ(-40px);
+  background:
+    repeating-linear-gradient(90deg,
+      var(--brick) 0 14px, var(--saffron) 14px 22px,
+      var(--green) 22px 36px, #1c2b33 36px 40px);
+  opacity: 0.7;
+  box-shadow: 0 20px 40px rgba(5, 10, 12, 0.5);
+}
+.card-depth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(10, 15, 18, 0.15), rgba(10, 15, 18, 0.6));
+}
+
+/* Reflet lumineux qui suit l'inclinaison */
+.card-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
+  mix-blend-mode: soft-light;
+}
+
+/* Le texte reste au-dessus du reflet et reste sélectionnable */
+.citation-card > :not(.card-glare):not(.weave) { position: relative; z-index: 3; }
+
+/* Rayons du soleil du logo qui tournent doucement */
+.brand-rays {
+  transform-box: view-box;
+  transform-origin: 50px 46px;
+  animation: rays-spin 24s linear infinite;
+}
+@keyframes rays-spin { to { transform: rotate(360deg); } }
+
+/* Bouton principal : relief et reflet qui passe */
+.action-btn.primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #f0b752, var(--saffron) 45%, var(--saffron-dim));
+  box-shadow: 0 8px 20px -6px rgba(227, 162, 60, 0.6), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+.action-btn.primary::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 40%;
+  left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-18deg);
+  animation: sheen 4.5s ease-in-out 1.2s infinite;
+}
+@keyframes sheen {
+  0%, 70% { left: -60%; }
+  100% { left: 130%; }
+}
+
+/* Boutons secondaires : légère élévation au survol */
+.action-btn { transform-origin: 50% 100%; }
+.action-btn:hover { transform: translateY(-2px); }
+
+/* Apparition en cascade à l'ouverture de l'accueil */
+.has-3d #view-accueil.is-active .today-line,
+.has-3d #view-accueil.is-active .card-stage,
+.has-3d #view-accueil.is-active .action-btn,
+.has-3d #view-accueil.is-active .stat,
+.has-3d #view-accueil.is-active .notif-card {
+  animation: rise-3d 0.7s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+.has-3d #view-accueil.is-active .card-stage { animation-name: card-in-3d; animation-duration: 0.9s; animation-delay: 0.05s; }
+.has-3d #view-accueil.is-active .action-btn:nth-child(1) { animation-delay: 0.25s; }
+.has-3d #view-accueil.is-active .action-btn:nth-child(2) { animation-delay: 0.31s; }
+.has-3d #view-accueil.is-active .action-btn:nth-child(3) { animation-delay: 0.37s; }
+.has-3d #view-accueil.is-active .action-btn:nth-child(4) { animation-delay: 0.43s; }
+.has-3d #view-accueil.is-active .stat:nth-child(1) { animation-delay: 0.5s; }
+.has-3d #view-accueil.is-active .stat:nth-child(2) { animation-delay: 0.56s; }
+.has-3d #view-accueil.is-active .stat:nth-child(3) { animation-delay: 0.62s; }
+.has-3d #view-accueil.is-active .notif-card { animation-delay: 0.7s; }
+
+@keyframes rise-3d {
+  from { opacity: 0; transform: perspective(600px) translateY(18px) rotateX(-25deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes card-in-3d {
+  from { opacity: 0; transform: perspective(900px) translateY(30px) rotateX(28deg) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Changement d'onglet en 3D */
+.has-3d .view.is-active { animation: view-in-3d 0.4s cubic-bezier(.2, .8, .2, 1); }
+@keyframes view-in-3d {
+  from { opacity: 0; transform: perspective(900px) translateY(10px) rotateX(8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-rays, .action-btn.primary::after { animation: none; }
+}
