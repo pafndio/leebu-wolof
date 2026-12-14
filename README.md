@@ -42,10 +42,12 @@ wolof-njaay-neena-web/
 │   ├── app.js              # Toute la logique (citations, favoris, partage, image)
 │   └── effets3d.js         # Scène 3D animée, carte inclinable, retournement
 ├── data/
-│   └── citations.json      # 2 763 léebu (nettoyés, dédupliqués)
+│   ├── citations.json      # 2 763 léebu (nettoyés, dédupliqués)
+│   └── mots.json           # 10 mots de sagesse par jour : sens, astuce, léebu d'exemple
 ├── assets/
 │   ├── icons/              # Icônes de l'application
 │   ├── kente-band.jpg      # Bandeau kente de l'image de partage
+│   ├── docs/               # Documents utiles (domaine public uniquement)
 │   └── fonts/              # Poppins (woff2) + licence
 ├── LICENSE
 └── README.md

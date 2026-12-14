@@ -116,6 +116,15 @@
 
     <p class="swipe-hint">Balayez la carte vers la gauche pour un nouveau léebu</p>
 
+    <section class="mots-card" id="mots-card" aria-labelledby="mots-title" hidden>
+      <div class="mots-head">
+        <h3 id="mots-title"><span aria-hidden="true">🪶</span> 10 mots de sagesse</h3>
+        <button class="mots-all" id="mots-all" type="button">Tout voir <span aria-hidden="true">›</span></button>
+      </div>
+      <div class="mots-strip" id="mots-strip"></div>
+      <div class="mots-dots" id="mots-dots" aria-hidden="true"></div>
+    </section>
+
     <div class="stats-strip">
       <div class="stat"><b id="stat-seen">0</b><span>vues</span></div>
       <div class="stat"><b id="stat-left">0</b><span>restantes</span></div>
@@ -172,6 +181,57 @@
   <section class="view" id="view-apropos" data-view="apropos">
     <h2 class="view-title">À propos</h2>
 
+    <section class="docs" aria-labelledby="docs-title">
+      <h3 class="docs-title" id="docs-title"><span aria-hidden="true">📚</span> Documents utiles</h3>
+
+      <div class="doc">
+        <div class="doc-ic" aria-hidden="true">PDF</div>
+        <div class="doc-body">
+          <h4>Dictionnaire français-wolof et wolof-français <span class="doc-pill pd">Domaine public</span></h4>
+          <p class="doc-meta">Missionnaires du Saint-Esprit · Dakar, 1855 · 20 Mo</p>
+          <div class="doc-act">
+            <a href="assets/docs/dictionnaire-francais-wolof-1855.pdf" target="_blank" rel="noopener">Lire</a>
+            <a class="ghost" href="assets/docs/dictionnaire-francais-wolof-1855.pdf" download>Télécharger</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc">
+        <div class="doc-ic" aria-hidden="true">PDF</div>
+        <div class="doc-body">
+          <h4>Dictionnaire français-wolof et français-bambara <span class="doc-pill pd">Domaine public</span></h4>
+          <p class="doc-meta">Jean Dard · 1825 · Source : gallica.bnf.fr / Bibliothèque nationale de France</p>
+          <div class="doc-act">
+            <a href="https://gallica.bnf.fr/ark:/12148/bpt6k96900475" target="_blank" rel="noopener">Lire sur Gallica ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc ref">
+        <div class="doc-ic" aria-hidden="true">LIVRE</div>
+        <div class="doc-body">
+          <h4>Grammaire de wolof moderne <span class="doc-pill ref">Référence</span></h4>
+          <p class="doc-meta">Pathé Diagne · Présence Africaine</p>
+          <div class="doc-act">
+            <a class="ghost" href="https://www.presenceafricaine.com" target="_blank" rel="noopener">Voir chez l'éditeur ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc ref">
+        <div class="doc-ic" aria-hidden="true">LIVRE</div>
+        <div class="doc-body">
+          <h4>Grammaire du wolof contemporain <span class="doc-pill ref">Référence</span></h4>
+          <p class="doc-meta">Jean-Léopold Diouf · L'Harmattan, 2009 · ISBN 978-2-296-07973-1</p>
+          <div class="doc-act">
+            <a class="ghost" href="https://www.editions-harmattan.fr" target="_blank" rel="noopener">Voir chez l'éditeur ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="doc-note">Les deux grammaires sont protégées par le droit d'auteur : elles sont présentées ici comme références et s'achètent chez leurs éditeurs.</p>
+    </section>
+
     <div class="about-block">
       <h3>Wolof Njaay Neena</h3>
       <p>Wolof Njaay Neena est une application dédiée aux léebu, les proverbes wolof transmis de génération en génération. Elle en rassemble plus de 2 700 pour les lire, les garder et les partager.</p>
@@ -202,6 +262,25 @@
       <li>Touchez <b>Ajouter</b> : Wolof Njaay Neena apparaît comme une application.</li>
     </ol>
     <button id="ios-guide-close">J'ai compris</button>
+  </div>
+</div>
+
+<div class="mots-sheet" id="mots-sheet" role="dialog" aria-modal="true" aria-labelledby="mots-sheet-title" hidden>
+  <div class="mots-sheet-panel">
+    <div class="mots-sheet-head">
+      <div>
+        <h3 id="mots-sheet-title">Les 10 mots de sagesse</h3>
+        <p>Des mots qui disent les valeurs wolof. Une astuce pour les retenir, un léebu pour les comprendre.</p>
+      </div>
+      <button class="icon-btn" id="mots-close" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <ol class="mots-list" id="mots-list"></ol>
+    <div class="mots-actions">
+      <button class="btn-alt" id="mots-known" type="button">✓ Je les connais</button>
+      <button class="btn-main" id="mots-test" type="button">Me tester</button>
+    </div>
   </div>
 </div>
 

@@ -13,7 +13,8 @@
     lastId: "njaay.lastId.v1",
     installDismissed: "njaay.installDismissed.v1",
     format: "njaay.format.v1",
-    dailyOn: "njaay.dailyOn.v1"
+    dailyOn: "njaay.dailyOn.v1",
+    motsKnown: "njaay.motsKnown.v1"
   };
 
   var state = {
@@ -310,6 +311,7 @@
     // Le bouton retour du téléphone revient à l'onglet précédent (puis à l'accueil)
     window.addEventListener("popstate", function (e) {
       if (imgState.open) { closeImageSheet(true); return; }
+      if (mots.open) { closeMotsSheet(true); return; }
       var tab = (e.state && e.state.tab) || (location.hash || "").replace("#", "") || "accueil";
       activateTab(tab, { fromHistory: true });
     });
@@ -1112,6 +1114,184 @@
     sendDailyNotification();
   }
 
+  /* ---------------- 10 mots de sagesse ---------------- */
+  /* data/mots.json : mot, emoji, sens, astuce et l'identifiant d'un léebu où il apparaît.
+     Chaque jour, tout le monde voit le même bloc de 10 mots ; la liste tourne en boucle. */
+
+  var mots = { list: [], today: [], open: false };
+
+  function loadMots() {
+    return fetch("data/mots.json")
+      .then(function (res) { if (!res.ok) throw new Error("mots " + res.status); return res.json(); })
+      .then(function (list) { mots.list = list; });
+  }
+
+  function motsDuJour() {
+    var n = mots.list.length;
+    if (!n) return [];
+    var d = new Date();
+    var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    var blocks = Math.ceil(n / 10);
+    var start = (day % blocks) * 10;
+    var out = [];
+    for (var i = 0; i < Math.min(10, n); i++) out.push(mots.list[(start + i) % n]);
+    return out;
+  }
+
+  function motsKnownToday() {
+    try { return localStorage.getItem(STORAGE.motsKnown) === todayKey(); } catch (e) { return false; }
+  }
+
+  function renderMotsStrip() {
+    var strip = $("#mots-strip");
+    var dots = $("#mots-dots");
+    strip.innerHTML = "";
+    dots.innerHTML = "";
+    mots.today.forEach(function (m, i) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "mot";
+      card.setAttribute("aria-label", m.mot + " : " + m.sens + ". Touchez pour voir l'astuce.");
+      var inner = document.createElement("span");
+      inner.className = "mot-inner";
+
+      var front = document.createElement("span");
+      front.className = "mot-face mot-front";
+      var b = document.createElement("b"); b.textContent = m.mot;
+      var s = document.createElement("i"); s.textContent = m.sens;
+      var n = document.createElement("small"); n.textContent = (i + 1) + "/" + mots.today.length;
+      var e = document.createElement("em"); e.textContent = m.emoji; e.setAttribute("aria-hidden", "true");
+      front.appendChild(b); front.appendChild(s); front.appendChild(n); front.appendChild(e);
+
+      var back = document.createElement("span");
+      back.className = "mot-face mot-back";
+      var t = document.createElement("b"); t.textContent = "Astuce";
+      var a = document.createElement("i"); a.textContent = m.astuce;
+      back.appendChild(t); back.appendChild(a);
+
+      inner.appendChild(front); inner.appendChild(back);
+      card.appendChild(inner);
+      card.addEventListener("click", function () {
+        buzz(8);
+        card.classList.toggle("is-flipped");
+      });
+      strip.appendChild(card);
+      dots.appendChild(document.createElement("i"));
+    });
+    updateMotsDots();
+  }
+
+  function updateMotsDots() {
+    var strip = $("#mots-strip");
+    var cards = strip.children;
+    if (!cards.length) return;
+    var step = cards[0].offsetWidth + 10;
+    var idx = Math.round(strip.scrollLeft / step);
+    $all("#mots-dots i").forEach(function (d, i) { d.classList.toggle("on", i === idx); });
+  }
+
+  function renderMotsSheet() {
+    var d = new Date();
+    var fmt = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    $("#mots-sheet-title").textContent = "Les 10 mots de sagesse du " + fmt.format(d);
+    var list = $("#mots-list");
+    list.innerHTML = "";
+    mots.today.forEach(function (m) {
+      var li = document.createElement("li");
+      li.className = "mot-item";
+      var e = document.createElement("span"); e.className = "mot-emoji"; e.textContent = m.emoji; e.setAttribute("aria-hidden", "true");
+      var body = document.createElement("div");
+      var head = document.createElement("button");
+      head.type = "button";
+      head.className = "mot-head";
+      var w = document.createElement("b"); w.textContent = m.mot;
+      var s = document.createElement("span"); s.className = "mot-sens"; s.textContent = " — " + m.sens;
+      head.appendChild(w); head.appendChild(s);
+      head.addEventListener("click", function () { li.classList.add("is-revealed"); });
+      var a = document.createElement("p"); a.className = "mot-astuce"; a.textContent = m.astuce;
+      body.appendChild(head); body.appendChild(a);
+      var c = state.byId[m.leebu];
+      if (c) {
+        var q = document.createElement("button");
+        q.type = "button";
+        q.className = "mot-leebu";
+        q.textContent = "« " + c.citation + " »";
+        q.setAttribute("aria-label", "Ouvrir le léebu : " + c.citation);
+        q.addEventListener("click", function () {
+          closeMotsSheet(false);
+          setCurrent(c);
+          activateTab("accueil");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast("Léebu ouvert sur l'accueil");
+        });
+        body.appendChild(q);
+      }
+      li.appendChild(e); li.appendChild(body);
+      list.appendChild(li);
+    });
+    $("#mots-list").classList.remove("is-test");
+    $("#mots-test").textContent = "Me tester";
+    renderMotsKnown();
+  }
+
+  function renderMotsKnown() {
+    var btn = $("#mots-known");
+    var known = motsKnownToday();
+    btn.textContent = known ? "✓ Appris aujourd'hui" : "✓ Je les connais";
+    btn.classList.toggle("is-done", known);
+  }
+
+  function openMotsSheet() {
+    if (!mots.today.length) return;
+    renderMotsSheet();
+    mots.open = true;
+    $("#mots-sheet").hidden = false;
+    document.body.classList.add("sheet-open");
+    try { history.pushState({ tab: currentTab(), sheet: true }, "", location.hash || "#accueil"); } catch (e) {}
+    $("#mots-close").focus();
+  }
+
+  function closeMotsSheet(fromHistory) {
+    if (!mots.open) return;
+    mots.open = false;
+    $("#mots-sheet").hidden = true;
+    document.body.classList.remove("sheet-open");
+    if (!fromHistory) {
+      try { if (history.state && history.state.sheet) history.back(); } catch (e) {}
+    }
+  }
+
+  function initMots() {
+    $("#mots-all").addEventListener("click", openMotsSheet);
+    $("#mots-close").addEventListener("click", function () { closeMotsSheet(false); });
+    $("#mots-sheet").addEventListener("click", function (e) { if (e.target === this) closeMotsSheet(false); });
+    $("#mots-strip").addEventListener("scroll", updateMotsDots, { passive: true });
+    $("#mots-test").addEventListener("click", function () {
+      var list = $("#mots-list");
+      var on = !list.classList.contains("is-test");
+      list.classList.toggle("is-test", on);
+      $all(".mot-item").forEach(function (li) { li.classList.remove("is-revealed"); });
+      this.textContent = on ? "Tout afficher" : "Me tester";
+      if (on) showToast("Touchez un mot pour révéler son sens");
+    });
+    $("#mots-known").addEventListener("click", function () {
+      try { localStorage.setItem(STORAGE.motsKnown, todayKey()); } catch (e) {}
+      buzz(12);
+      showToast("Jërëjëf ! Rendez-vous demain pour 10 nouveaux mots");
+      renderMotsKnown();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mots.open) closeMotsSheet(false);
+    });
+  }
+
+  function showMots() {
+    mots.today = motsDuJour();
+    if (!mots.today.length) return;
+    renderMotsStrip();
+    $("#mots-card").hidden = false;
+  }
+
   /* ---------------- Wire up ---------------- */
 
   function initEvents() {
@@ -1171,7 +1351,9 @@
     initImageSheet();
     initInstallBanner();
     initPush();
-    loadData().then(function () {
+    initMots();
+    Promise.all([loadData(), loadMots().catch(function (err) { console.error(err); })]).then(function () {
+      showMots();
       initHomeCitation();
       runSearch("");
       checkDailyOnOpen();

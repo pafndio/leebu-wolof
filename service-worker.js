@@ -3,7 +3,7 @@
    Stratégie : le réseau d'abord (les mises à jour arrivent seules), le cache en secours.
    Pensez à changer CACHE_NAME à chaque publication pour nettoyer l'ancien cache. */
 
-var CACHE_NAME = "wolof-njaay-neena-v9";
+var CACHE_NAME = "wolof-njaay-neena-v10";
 var META_CACHE = "njaay-meta"; // état du rappel quotidien, partagé avec js/app.js
 
 var APP_SHELL = [
@@ -15,6 +15,7 @@ var APP_SHELL = [
   "./js/app.js",
   "./config.js",
   "./data/citations.json",
+  "./data/mots.json",
   "./assets/kente-band.jpg",
   "./assets/fonts/poppins-latin-500-normal.woff2",
   "./assets/fonts/poppins-latin-600-normal.woff2",
@@ -55,6 +56,7 @@ self.addEventListener("fetch", function (event) {
 
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; // polices Google etc. : laissées au navigateur
+  if (/\.pdf$/i.test(url.pathname)) return;   // documents lourds : jamais mis en cache
 
   event.respondWith(
     fetch(req).then(function (res) {

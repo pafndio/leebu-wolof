@@ -945,3 +945,178 @@ body.has-3d::after {
 @media (prefers-reduced-motion: reduce) {
   .brand-rays, .action-btn.primary::after { animation: none; }
 }
+
+/* ========================================================================
+   10 mots de sagesse (accueil) et feuille « Tout voir »
+   ======================================================================== */
+
+.mots-card {
+  margin-top: 18px;
+  padding: 14px 0 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(47, 93, 80, 0.38), rgba(227, 162, 60, 0.12));
+  border: 1px solid var(--line-on-dark);
+}
+.mots-card[hidden] { display: none; }
+.mots-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-right: 14px; margin-bottom: 10px;
+}
+.mots-head h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 600; }
+.mots-all {
+  border: none; background: none; cursor: pointer;
+  color: var(--saffron); font-size: 13px; font-weight: 600;
+  padding: 10px 4px; margin: -10px 0;
+}
+
+.mots-strip {
+  display: flex; gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0;
+  padding: 2px 14px 6px 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+.mots-strip::-webkit-scrollbar { display: none; }
+
+/* Carte qui se retourne en 3D */
+.mot {
+  flex: 0 0 136px; height: 136px;
+  scroll-snap-align: start;
+  border: none; padding: 0; background: none; cursor: pointer;
+  perspective: 700px;
+  text-align: left; color: inherit; font: inherit;
+}
+.mot-inner {
+  position: relative; display: block; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.2, .8, .2, 1);
+}
+.mot.is-flipped .mot-inner { transform: rotateY(180deg); }
+.mot-face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 12px;
+  border-radius: 14px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.65);
+}
+.mot-front { background: var(--parchment); color: var(--ink); }
+.mot-front b { font-family: "Fraunces", Georgia, serif; font-size: 22px; font-weight: 650; line-height: 1.1; }
+.mot-front i { font-style: normal; font-size: 12px; line-height: 1.3; color: var(--ink-soft); margin-top: 3px; }
+.mot-front small { position: absolute; left: 12px; bottom: 10px; font-size: 10.5px; font-weight: 600; color: var(--green); }
+.mot-front em { position: absolute; right: 10px; bottom: 7px; font-style: normal; font-size: 22px; }
+.mot-back {
+  transform: rotateY(180deg);
+  background: var(--night-2); color: var(--cream-text);
+  border: 1px solid rgba(227, 162, 60, 0.5);
+}
+.mot-back b { font-family: "Fraunces", Georgia, serif; font-size: 14px; color: var(--saffron); margin-bottom: 4px; }
+.mot-back i { font-style: normal; font-size: 11.5px; line-height: 1.38; overflow: hidden; }
+
+.mots-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; padding-right: 14px; }
+.mots-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(241, 228, 198, 0.25); transition: width 0.2s ease, background 0.2s ease; }
+.mots-dots i.on { width: 16px; background: var(--saffron); }
+
+/* Feuille « Tout voir » */
+.mots-sheet {
+  position: fixed; inset: 0; z-index: 40;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(10, 15, 18, 0.72);
+}
+.mots-sheet[hidden] { display: none; }
+.mots-sheet-panel {
+  width: 100%; max-width: 440px; max-height: 92dvh;
+  display: flex; flex-direction: column;
+  background: var(--parchment); color: var(--ink);
+  border-radius: 22px 22px 0 0;
+  padding: 18px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  animation: sheet-up 0.28s ease;
+}
+.mots-sheet-head { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.mots-sheet-head h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 20px; line-height: 1.2; }
+.mots-sheet-head h3::first-letter { text-transform: uppercase; }
+.mots-sheet-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+.mots-sheet-head .icon-btn { flex-shrink: 0; color: var(--ink); border-color: rgba(42, 33, 24, 0.18); background: rgba(42, 33, 24, 0.05); }
+
+.mots-list {
+  list-style: none; margin: 10px -18px 0; padding: 0 18px;
+  overflow-y: auto; flex: 1; min-height: 0;
+  -webkit-user-select: text; user-select: text;
+}
+.mot-item {
+  display: grid; grid-template-columns: 32px 1fr; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(42, 33, 24, 0.1);
+}
+.mot-emoji { font-size: 23px; line-height: 1.1; }
+.mot-head {
+  border: none; background: none; padding: 0; margin: 0;
+  text-align: left; color: inherit; font: inherit; cursor: default;
+}
+.mot-head b { font-family: "Fraunces", Georgia, serif; font-size: 18px; font-weight: 650; }
+.mot-sens { font-size: 13.5px; color: var(--ink-soft); }
+.mot-astuce { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--green); }
+.mot-leebu {
+  display: block; margin-top: 5px; padding: 0;
+  border: none; background: none; cursor: pointer; text-align: left;
+  font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 13.5px; line-height: 1.35;
+  color: var(--brick);
+  text-decoration: underline; text-decoration-color: rgba(168, 68, 46, 0.35); text-underline-offset: 3px;
+}
+
+/* Mode « Me tester » : le sens, l'astuce et le léebu sont floutés jusqu'au toucher */
+.mots-list.is-test .mot-head { cursor: pointer; }
+.mots-list.is-test .mot-item:not(.is-revealed) .mot-sens,
+.mots-list.is-test .mot-item:not(.is-revealed) .mot-astuce,
+.mots-list.is-test .mot-item:not(.is-revealed) .mot-leebu {
+  filter: blur(6px); opacity: 0.5; pointer-events: none;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.mots-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.mots-actions .btn-alt { background: var(--night); color: var(--cream-text); border-color: var(--night); }
+.mots-actions .btn-alt.is-done { background: var(--green); border-color: var(--green); }
+
+/* ========================================================================
+   Documents utiles (onglet Infos)
+   ======================================================================== */
+
+.docs { margin: 6px 0 22px; }
+.docs-title { margin: 0 0 12px; font-family: "Fraunces", Georgia, serif; font-size: 19px; font-weight: 600; }
+.doc {
+  display: flex; gap: 12px;
+  padding: 13px; margin-bottom: 10px;
+  border-radius: 16px;
+  background: rgba(241, 228, 198, 0.06);
+  border: 1px solid var(--line-on-dark);
+}
+.doc-ic {
+  flex: 0 0 42px; height: 54px; border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: 10.5px; font-weight: 700; color: var(--cream-text);
+  background: linear-gradient(160deg, var(--brick), #7c2f20);
+  box-shadow: 3px 3px 0 var(--green);
+}
+.doc.ref .doc-ic { background: linear-gradient(160deg, var(--green), #1f3f36); box-shadow: 3px 3px 0 var(--brick); }
+.doc-body { min-width: 0; }
+.doc h4 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.doc-meta { margin: 3px 0 8px; font-size: 12px; color: var(--muted-on-dark); line-height: 1.4; }
+.doc-pill { display: inline-block; vertical-align: middle; margin-left: 2px; padding: 2px 7px; border-radius: 10px; font-family: "Work Sans", sans-serif; font-size: 10px; font-weight: 700; }
+.doc-pill.pd { background: rgba(47, 125, 98, 0.35); color: #bfe3d4; }
+.doc-pill.ref { background: rgba(168, 68, 46, 0.4); color: #f3c9bd; }
+.doc-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.doc-act a {
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 0 14px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  background: var(--saffron); color: var(--night-3);
+}
+.doc-act a.ghost { background: transparent; color: var(--cream-text); border: 1px solid rgba(241, 228, 198, 0.3); }
+.doc-note { margin: 4px 2px 0; font-size: 12px; line-height: 1.45; color: var(--muted-on-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mot-inner { transition: none; }
+}
