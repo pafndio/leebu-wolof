@@ -3,7 +3,7 @@
    Stratégie : le réseau d'abord (les mises à jour arrivent seules), le cache en secours.
    Pensez à changer CACHE_NAME à chaque publication pour nettoyer l'ancien cache. */
 
-var CACHE_NAME = "wolof-njaay-neena-v10";
+var CACHE_NAME = "wolof-njaay-neena-v11";
 var META_CACHE = "njaay-meta"; // état du rappel quotidien, partagé avec js/app.js
 
 var APP_SHELL = [

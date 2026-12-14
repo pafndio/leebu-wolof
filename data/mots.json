@@ -1,45 +1,38 @@
 [
  {
-  "mot": "Tooñ",
-  "emoji": "⚖️",
-  "sens": "faire du tort, commettre une injustice",
-  "astuce": "« Togn » comme « tonnerre » : l'injustice finit par gronder.",
-  "leebu": "c2426"
+  "mot": "Wér",
+  "emoji": "🌿",
+  "sens": "être en bonne santé, sain",
+  "astuce": "« Wér » comme « vert » : la santé, c'est la vie qui verdit.",
+  "leebu": "c1328"
  },
  {
-  "mot": "Waxtaan",
-  "emoji": "💬",
-  "sens": "dialoguer, causer longuement (« wakhtaan »)",
-  "astuce": "« Wakhtaan » comme « vas-tu ? » : le dialogue commence par une question.",
-  "leebu": "c2495"
+  "mot": "Jaambur",
+  "emoji": "🎖️",
+  "sens": "personne honorable, de bonne réputation",
+  "astuce": "« Jaambur » comme « jambe sûre » : il marche droit, on peut compter sur lui.",
+  "leebu": "c851"
  },
  {
-  "mot": "Boroom",
-  "emoji": "🔑",
-  "sens": "maître, propriétaire de quelque chose",
-  "astuce": "« Boroom » comme « baron » : celui qui possède.",
-  "leebu": "c653"
+  "mot": "Njariñ",
+  "emoji": "🍊",
+  "sens": "utilité, profit (« ndjarign »)",
+  "astuce": "« Ndjarign » comme « jardin » : ce qui est utile porte des fruits.",
+  "leebu": "c2011"
  },
  {
-  "mot": "Teggin",
-  "emoji": "🎩",
-  "sens": "savoir-vivre, bonnes manières",
-  "astuce": "« Teggin » comme « tes gains » : la politesse rapporte toujours.",
-  "leebu": "c1627"
+  "mot": "Sago",
+  "emoji": "🧘🏾",
+  "sens": "maîtrise de soi, sang-froid",
+  "astuce": "« Sago » comme « sage » : rester sage quand tout s'agite.",
+  "leebu": "c2694"
  },
  {
-  "mot": "Gàcce",
-  "emoji": "😶",
-  "sens": "honte, déshonneur (« gatché »)",
-  "astuce": "« Gatché » comme « gâcher » : la honte gâche un nom.",
-  "leebu": "c1784"
- },
- {
-  "mot": "Yéene",
-  "emoji": "🌰",
-  "sens": "intention",
-  "astuce": "« Yéene » rime avec « graine » : l'intention est la graine de l'acte.",
-  "leebu": "c2716"
+  "mot": "Déggoo",
+  "emoji": "🎶",
+  "sens": "s'entendre, être d'accord",
+  "astuce": "On y trouve « dégg » (entendre) : s'entendre l'un l'autre.",
+  "leebu": "c2164"
  },
  {
   "mot": "Muñ",
@@ -49,39 +42,39 @@
   "leebu": "c1217"
  },
  {
-  "mot": "Ngor",
-  "emoji": "✨",
-  "sens": "intégrité, noblesse d'âme",
-  "astuce": "On y entend « or » : une âme en or.",
-  "leebu": "c665"
- },
- {
-  "mot": "Ndam",
-  "emoji": "🏅",
-  "sens": "victoire, gloire",
-  "astuce": "« Ndam » comme la « dame » du jeu : celle qui fait gagner.",
-  "leebu": "c2227"
- },
- {
-  "mot": "Ndànk",
-  "emoji": "🐢",
-  "sens": "douceur, lenteur sage",
-  "astuce": "« Ndank-ndank » : pas à pas, comme la tortue qui finit par gagner.",
-  "leebu": "c279"
- },
- {
-  "mot": "Àddina",
-  "emoji": "🌍",
-  "sens": "le monde d'ici-bas, la vie terrestre",
-  "astuce": "« Àddina » comme « à dîner » : on n'est invité à la table du monde que pour un temps.",
-  "leebu": "c14"
- },
- {
   "mot": "Mbëggeel",
   "emoji": "💞",
   "sens": "amour, affection",
   "astuce": "On y trouve « bëgg » (vouloir, aimer) : l'amour, c'est vouloir l'autre.",
   "leebu": "c1789"
+ },
+ {
+  "mot": "Baax",
+  "emoji": "🌞",
+  "sens": "bonté, être bon (« baakh »)",
+  "astuce": "« Baakh » comme « bac » : la bonté se donne à pleins bacs.",
+  "leebu": "c111"
+ },
+ {
+  "mot": "Yërmande",
+  "emoji": "🕊️",
+  "sens": "compassion, miséricorde",
+  "astuce": "« Yër » comme « il erre » : on tend la main à celui qui erre.",
+  "leebu": "c2730"
+ },
+ {
+  "mot": "Ñaq",
+  "emoji": "💦",
+  "sens": "sueur, labeur (« gnakh »)",
+  "astuce": "« Gnakh » : être « en nage » à force de travailler.",
+  "leebu": "c2075"
+ },
+ {
+  "mot": "Boroom",
+  "emoji": "🔑",
+  "sens": "maître, propriétaire de quelque chose",
+  "astuce": "« Boroom » comme « baron » : celui qui possède.",
+  "leebu": "c653"
  },
  {
   "mot": "Dëgg",
@@ -91,88 +84,11 @@
   "leebu": "c500"
  },
  {
-  "mot": "Wér",
-  "emoji": "🌿",
-  "sens": "être en bonne santé, sain",
-  "astuce": "« Wér » comme « vert » : la santé, c'est la vie qui verdit.",
-  "leebu": "c1328"
- },
- {
-  "mot": "Aar",
-  "emoji": "🛡️",
-  "sens": "protéger",
-  "astuce": "« Aar » comme « art » : l'art de protéger les siens.",
-  "leebu": "c1"
- },
- {
-  "mot": "Jëf",
-  "emoji": "✋",
-  "sens": "acte, action (« djeuf »)",
-  "astuce": "« Djeuf » comme « chef » : on devient chef par ses actes.",
-  "leebu": "c2076"
- },
- {
-  "mot": "Sutura",
-  "emoji": "🩹",
-  "sens": "discrétion, protéger l'honneur d'autrui",
-  "astuce": "Comme une « suture » : on referme, on ne montre pas la plaie de l'autre.",
-  "leebu": "c333"
- },
- {
-  "mot": "Mbokk",
-  "emoji": "👨🏾‍👩🏾‍👧🏾",
-  "sens": "parent, proche ; la parenté",
-  "astuce": "« Mbokk » comme « bloc » : la famille fait bloc.",
-  "leebu": "c195"
- },
- {
-  "mot": "Ndigal",
-  "emoji": "📜",
-  "sens": "recommandation, consigne d'un guide",
-  "astuce": "« Ndigal » commence comme « digne » : on suit une parole digne.",
-  "leebu": "c509"
- },
- {
-  "mot": "Laabiir",
-  "emoji": "🌊",
-  "sens": "calme, douceur, sang-froid",
-  "astuce": "« Laabiir » comme « l'abri » : le calme est un abri.",
-  "leebu": "c252"
- },
- {
-  "mot": "Wóolu",
-  "emoji": "🤲",
-  "sens": "faire confiance",
-  "astuce": "« Woolou » comme « voulu » : on se confie à celui qu'on a choisi.",
-  "leebu": "c1328"
- },
- {
   "mot": "Ragal",
   "emoji": "😨",
   "sens": "crainte, peur",
   "astuce": "« Ragal » comme un « regard » qui se baisse : la crainte.",
   "leebu": "c2154"
- },
- {
-  "mot": "Mag",
-  "emoji": "👴🏾",
-  "sens": "l'aîné, la personne âgée",
-  "astuce": "« Mag » comme « mage » : l'aîné a la sagesse du mage.",
-  "leebu": "c811"
- },
- {
-  "mot": "Jub",
-  "emoji": "📏",
-  "sens": "droiture, être droit (« djoub »)",
-  "astuce": "« Djoub » comme « juste » : marcher sur le droit chemin.",
-  "leebu": "c715"
- },
- {
-  "mot": "Teraanga",
-  "emoji": "🍲",
-  "sens": "hospitalité, générosité envers l'hôte",
-  "astuce": "« Terre » et « ange » : chez nous, l'hôte est reçu comme un ange.",
-  "leebu": "c2400"
  },
  {
   "mot": "Kersa",
@@ -182,11 +98,102 @@
   "leebu": "c2071"
  },
  {
-  "mot": "Yem",
-  "emoji": "⚖️",
-  "sens": "mesure, juste milieu",
-  "astuce": "« Yem » comme « même » : chaque chose à la même mesure.",
-  "leebu": "c665"
+  "mot": "Juboo",
+  "emoji": "🤝",
+  "sens": "se réconcilier, bien s'entendre",
+  "astuce": "On y trouve « jub » (droit) : se remettre droit l'un envers l'autre.",
+  "leebu": "c1750"
+ },
+ {
+  "mot": "Waxtaan",
+  "emoji": "💬",
+  "sens": "dialoguer, causer longuement (« wakhtaan »)",
+  "astuce": "« Wakhtaan » comme « vas-tu ? » : le dialogue commence par une question.",
+  "leebu": "c2495"
+ },
+ {
+  "mot": "Askan",
+  "emoji": "🌳",
+  "sens": "lignée, peuple, descendance",
+  "astuce": "« Askan » comme « ascendant » : ceux dont on descend.",
+  "leebu": "c590"
+ },
+ {
+  "mot": "Barke",
+  "emoji": "⛵",
+  "sens": "bénédiction, grâce",
+  "astuce": "« Barke » comme « barque » : la bénédiction nous porte.",
+  "leebu": "c164"
+ },
+ {
+  "mot": "Moroom",
+  "emoji": "👥",
+  "sens": "semblable, prochain",
+  "astuce": "« Moroom » comme « mon homme » : ton prochain, ton semblable.",
+  "leebu": "c2448"
+ },
+ {
+  "mot": "Set",
+  "emoji": "🫧",
+  "sens": "propreté, pureté",
+  "astuce": "« Set » rime avec « net » : propre et net.",
+  "leebu": "c1775"
+ },
+ {
+  "mot": "Kilifa",
+  "emoji": "🧭",
+  "sens": "guide, autorité respectée",
+  "astuce": "« Kilifa » comme « calife » : celui qui guide la communauté.",
+  "leebu": "c2452"
+ },
+ {
+  "mot": "Yitte",
+  "emoji": "💛",
+  "sens": "sollicitude, souci de l'autre",
+  "astuce": "« Yitte » comme « vite » : on accourt vite pour ceux qu'on aime.",
+  "leebu": "c837"
+ },
+ {
+  "mot": "Teggin",
+  "emoji": "🎩",
+  "sens": "savoir-vivre, bonnes manières",
+  "astuce": "« Teggin » comme « tes gains » : la politesse rapporte toujours.",
+  "leebu": "c1627"
+ },
+ {
+  "mot": "Ndànk",
+  "emoji": "🐢",
+  "sens": "douceur, lenteur sage",
+  "astuce": "« Ndank-ndank » : pas à pas, comme la tortue qui finit par gagner.",
+  "leebu": "c279"
+ },
+ {
+  "mot": "Ndam",
+  "emoji": "🏅",
+  "sens": "victoire, gloire",
+  "astuce": "« Ndam » comme la « dame » du jeu : celle qui fait gagner.",
+  "leebu": "c2227"
+ },
+ {
+  "mot": "Tabax",
+  "emoji": "🧱",
+  "sens": "bâtir, construire (« tabakh »)",
+  "astuce": "« Tabakh » comme « ta base » : bâtir commence par la base.",
+  "leebu": "c720"
+ },
+ {
+  "mot": "Réew",
+  "emoji": "🗺️",
+  "sens": "pays, nation",
+  "astuce": "« Réew » comme « rêve » : le pays qu'on rêve de bâtir.",
+  "leebu": "c580"
+ },
+ {
+  "mot": "Taar",
+  "emoji": "💃🏾",
+  "sens": "beauté, élégance, charme",
+  "astuce": "« Taar » comme « star » : l'élégance d'une star.",
+  "leebu": "c695"
  },
  {
   "mot": "Jàmm",
@@ -196,6 +203,69 @@
   "leebu": "c202"
  },
  {
+  "mot": "Dee",
+  "emoji": "🕯️",
+  "sens": "la mort, mourir (« dé »)",
+  "astuce": "« Dé » comme le début de « décès ».",
+  "leebu": "c489"
+ },
+ {
+  "mot": "Yaru",
+  "emoji": "🎓",
+  "sens": "être bien éduqué",
+  "astuce": "Vient de « yar » (éduquer) : celui qui a reçu une bonne éducation.",
+  "leebu": "c1362"
+ },
+ {
+  "mot": "Faayda",
+  "emoji": "🦅",
+  "sens": "fierté, caractère affirmé",
+  "astuce": "« Faayda » commence comme « faits » : le caractère se montre par les faits.",
+  "leebu": "c2319"
+ },
+ {
+  "mot": "Nawle",
+  "emoji": "🧑🏾‍🤝‍🧑🏾",
+  "sens": "pair, égal (même rang, même âge)",
+  "astuce": "« Nawle » comme « nouvelle » volée : ceux de ta génération.",
+  "leebu": "c1887"
+ },
+ {
+  "mot": "Aar",
+  "emoji": "🛡️",
+  "sens": "protéger",
+  "astuce": "« Aar » comme « art » : l'art de protéger les siens.",
+  "leebu": "c1"
+ },
+ {
+  "mot": "Pexe",
+  "emoji": "🎣",
+  "sens": "moyen, astuce, stratagème (« pékhé »)",
+  "astuce": "« Pékhé » comme « pêche » : trouver le bon hameçon.",
+  "leebu": "c2125"
+ },
+ {
+  "mot": "Yéene",
+  "emoji": "🌰",
+  "sens": "intention",
+  "astuce": "« Yéene » rime avec « graine » : l'intention est la graine de l'acte.",
+  "leebu": "c2716"
+ },
+ {
+  "mot": "Teraanga",
+  "emoji": "🍲",
+  "sens": "hospitalité, générosité envers l'hôte",
+  "astuce": "« Terre » et « ange » : chez nous, l'hôte est reçu comme un ange.",
+  "leebu": "c2400"
+ },
+ {
+  "mot": "Yeewu",
+  "emoji": "⏰",
+  "sens": "s'éveiller, prendre conscience",
+  "astuce": "« Yéwou » comme le « youhou ! » qui réveille.",
+  "leebu": "c2068"
+ },
+ {
   "mot": "Xel",
   "emoji": "🔑",
   "sens": "esprit, intelligence (« khel »)",
@@ -203,11 +273,60 @@
   "leebu": "c2613"
  },
  {
-  "mot": "Jikko",
-  "emoji": "🎭",
-  "sens": "caractère, tempérament",
-  "astuce": "« Jikko » rime avec « écho » : le caractère résonne dans tout ce qu'on fait.",
-  "leebu": "c941"
+  "mot": "Gëm",
+  "emoji": "💎",
+  "sens": "croire, avoir foi",
+  "astuce": "« Gueum » comme « gemme » : la foi est un joyau.",
+  "leebu": "c768"
+ },
+ {
+  "mot": "Ndigal",
+  "emoji": "📜",
+  "sens": "recommandation, consigne d'un guide",
+  "astuce": "« Ndigal » commence comme « digne » : on suit une parole digne.",
+  "leebu": "c509"
+ },
+ {
+  "mot": "Déggal",
+  "emoji": "👂",
+  "sens": "obéir, suivre un conseil",
+  "astuce": "On y trouve « dégg » (entendre) : entendre, puis suivre.",
+  "leebu": "c509"
+ },
+ {
+  "mot": "Jëf",
+  "emoji": "✋",
+  "sens": "acte, action (« djeuf »)",
+  "astuce": "« Djeuf » comme « chef » : on devient chef par ses actes.",
+  "leebu": "c2076"
+ },
+ {
+  "mot": "Laabiir",
+  "emoji": "🌊",
+  "sens": "calme, douceur, sang-froid",
+  "astuce": "« Laabiir » comme « l'abri » : le calme est un abri.",
+  "leebu": "c252"
+ },
+ {
+  "mot": "Àddina",
+  "emoji": "🌍",
+  "sens": "le monde d'ici-bas, la vie terrestre",
+  "astuce": "« Àddina » comme « à dîner » : on n'est invité à la table du monde que pour un temps.",
+  "leebu": "c14"
+ },
+ {
+  "mot": "Ndimbal",
+  "emoji": "🤲",
+  "sens": "aide, secours",
+  "astuce": "« Ndimbal » comme une « timbale » qu'on partage : l'entraide.",
+  "leebu": "c1908"
+ },
+ {
+  "mot": "Sàmm",
+  "emoji": "🐑",
+  "sens": "garder, veiller sur (comme le berger)",
+  "astuce": "« Samm » : imaginez Sam le berger qui veille sur son troupeau.",
+  "leebu": "c2232"
  },
  {
   "mot": "Gërëm",
@@ -217,11 +336,81 @@
   "leebu": "c2144"
  },
  {
+  "mot": "Naqar",
+  "emoji": "🦪",
+  "sens": "chagrin, peine (« nakhar »)",
+  "astuce": "« Nakhar » comme « nacre » : de la peine naît parfois la perle.",
+  "leebu": "c1092"
+ },
+ {
+  "mot": "Kóllëre",
+  "emoji": "🤝",
+  "sens": "loyauté, fidélité au lien",
+  "astuce": "On y entend « colle » : ce qui colle les gens ensemble.",
+  "leebu": "c1029"
+ },
+ {
+  "mot": "Wóolu",
+  "emoji": "🤲",
+  "sens": "faire confiance",
+  "astuce": "« Woolou » comme « voulu » : on se confie à celui qu'on a choisi.",
+  "leebu": "c1328"
+ },
+ {
+  "mot": "Ñeme",
+  "emoji": "🧗",
+  "sens": "oser, avoir l'audace (« gnémé »)",
+  "astuce": "« Gnémé » : dépasser la « gêne » pour oser.",
+  "leebu": "c1246"
+ },
+ {
+  "mot": "Sutura",
+  "emoji": "🩹",
+  "sens": "discrétion, protéger l'honneur d'autrui",
+  "astuce": "Comme une « suture » : on referme, on ne montre pas la plaie de l'autre.",
+  "leebu": "c333"
+ },
+ {
+  "mot": "Njaboot",
+  "emoji": "🏡",
+  "sens": "la famille dont on a la charge, le foyer",
+  "astuce": "« Ndjaboot » comme « jabot » : on garde sous son aile ceux qu'on nourrit.",
+  "leebu": "c2225"
+ },
+ {
   "mot": "Xarit",
   "emoji": "🫂",
   "sens": "ami (« kharit »)",
   "astuce": "« Kharit » comme « charité » : l'ami donne sans compter.",
   "leebu": "c2593"
+ },
+ {
+  "mot": "Tekki",
+  "emoji": "🎟️",
+  "sens": "réussir, aboutir",
+  "astuce": "« Tekki » comme « ticket » : le ticket gagnant.",
+  "leebu": "c2517"
+ },
+ {
+  "mot": "Gàcce",
+  "emoji": "😶",
+  "sens": "honte, déshonneur (« gatché »)",
+  "astuce": "« Gatché » comme « gâcher » : la honte gâche un nom.",
+  "leebu": "c1784"
+ },
+ {
+  "mot": "Tooñ",
+  "emoji": "⚖️",
+  "sens": "faire du tort, commettre une injustice",
+  "astuce": "« Togn » comme « tonnerre » : l'injustice finit par gronder.",
+  "leebu": "c2426"
+ },
+ {
+  "mot": "Buur",
+  "emoji": "👑",
+  "sens": "roi, souverain",
+  "astuce": "« Buur » comme « bourg » : le roi règne sur le bourg.",
+  "leebu": "c873"
  },
  {
   "mot": "Fit",
@@ -245,151 +434,46 @@
   "leebu": "c1042"
  },
  {
-  "mot": "Ndimbal",
-  "emoji": "🤲",
-  "sens": "aide, secours",
-  "astuce": "« Ndimbal » comme une « timbale » qu'on partage : l'entraide.",
-  "leebu": "c1908"
+  "mot": "Ngóor",
+  "emoji": "🛡️",
+  "sens": "bravoure, vaillance",
+  "astuce": "On y trouve « góor » (homme) : la vaillance de l'homme accompli.",
+  "leebu": "c1817"
  },
  {
-  "mot": "Barke",
-  "emoji": "⛵",
-  "sens": "bénédiction, grâce",
-  "astuce": "« Barke » comme « barque » : la bénédiction nous porte.",
-  "leebu": "c164"
- },
- {
-  "mot": "Lor",
-  "emoji": "🪨",
-  "sens": "tort, dommage subi",
-  "astuce": "« Lor » comme « lourd » : le tort subi pèse lourd.",
-  "leebu": "c1719"
- },
- {
-  "mot": "Kilifa",
+  "mot": "Njiit",
   "emoji": "🧭",
-  "sens": "guide, autorité respectée",
-  "astuce": "« Kilifa » comme « calife » : celui qui guide la communauté.",
-  "leebu": "c2452"
+  "sens": "guide, chef, celui qui va devant",
+  "astuce": "« Ndjiit » : celui qui « jette » le premier pas et ouvre la voie.",
+  "leebu": "c2017"
  },
  {
-  "mot": "Tekki",
-  "emoji": "🎟️",
-  "sens": "réussir, aboutir",
-  "astuce": "« Tekki » comme « ticket » : le ticket gagnant.",
-  "leebu": "c2517"
+  "mot": "Xalaat",
+  "emoji": "💭",
+  "sens": "pensée, réflexion (« khalaat »)",
+  "astuce": "« Khalaat » comme « éclat » : une pensée est un éclat de lumière.",
+  "leebu": "c2631"
  },
  {
-  "mot": "Yërmande",
-  "emoji": "🕊️",
-  "sens": "compassion, miséricorde",
-  "astuce": "« Yër » comme « il erre » : on tend la main à celui qui erre.",
-  "leebu": "c2730"
+  "mot": "Ngor",
+  "emoji": "✨",
+  "sens": "intégrité, noblesse d'âme",
+  "astuce": "On y entend « or » : une âme en or.",
+  "leebu": "c665"
  },
  {
-  "mot": "Sàmm",
-  "emoji": "🐑",
-  "sens": "garder, veiller sur (comme le berger)",
-  "astuce": "« Samm » : imaginez Sam le berger qui veille sur son troupeau.",
-  "leebu": "c2232"
+  "mot": "Xam-xam",
+  "emoji": "📚",
+  "sens": "savoir, connaissance (« kham-kham »)",
+  "astuce": "Redoublé comme quand on révise : « kham-kham », pour ne jamais oublier.",
+  "leebu": "c2578"
  },
  {
-  "mot": "Faayda",
-  "emoji": "🦅",
-  "sens": "fierté, caractère affirmé",
-  "astuce": "« Faayda » commence comme « faits » : le caractère se montre par les faits.",
-  "leebu": "c2319"
- },
- {
-  "mot": "Kóllëre",
-  "emoji": "🤝",
-  "sens": "loyauté, fidélité au lien",
-  "astuce": "On y entend « colle » : ce qui colle les gens ensemble.",
-  "leebu": "c1029"
- },
- {
-  "mot": "Dee",
-  "emoji": "🕯️",
-  "sens": "la mort, mourir (« dé »)",
-  "astuce": "« Dé » comme le début de « décès ».",
-  "leebu": "c489"
- },
- {
-  "mot": "Jom",
-  "emoji": "🦁",
-  "sens": "dignité, sens de l'honneur",
-  "astuce": "« Jom » sonne comme « homme » : l'homme de jom reste debout, il ne plie pas.",
-  "leebu": "c947"
- },
- {
-  "mot": "Déggal",
-  "emoji": "👂",
-  "sens": "obéir, suivre un conseil",
-  "astuce": "On y trouve « dégg » (entendre) : entendre, puis suivre.",
-  "leebu": "c509"
- },
- {
-  "mot": "Njaboot",
-  "emoji": "🏡",
-  "sens": "la famille dont on a la charge, le foyer",
-  "astuce": "« Ndjaboot » comme « jabot » : on garde sous son aile ceux qu'on nourrit.",
-  "leebu": "c2225"
- },
- {
-  "mot": "Moroom",
-  "emoji": "👥",
-  "sens": "semblable, prochain",
-  "astuce": "« Moroom » comme « mon homme » : ton prochain, ton semblable.",
-  "leebu": "c2448"
- },
- {
-  "mot": "Juboo",
-  "emoji": "🤝",
-  "sens": "se réconcilier, bien s'entendre",
-  "astuce": "On y trouve « jub » (droit) : se remettre droit l'un envers l'autre.",
-  "leebu": "c1750"
- },
- {
-  "mot": "Nawle",
-  "emoji": "🧑🏾‍🤝‍🧑🏾",
-  "sens": "pair, égal (même rang, même âge)",
-  "astuce": "« Nawle » comme « nouvelle » volée : ceux de ta génération.",
-  "leebu": "c1887"
- },
- {
-  "mot": "Jaambur",
-  "emoji": "🎖️",
-  "sens": "personne honorable, de bonne réputation",
-  "astuce": "« Jaambur » comme « jambe sûre » : il marche droit, on peut compter sur lui.",
-  "leebu": "c851"
- },
- {
-  "mot": "Pexe",
-  "emoji": "🎣",
-  "sens": "moyen, astuce, stratagème (« pékhé »)",
-  "astuce": "« Pékhé » comme « pêche » : trouver le bon hameçon.",
-  "leebu": "c2125"
- },
- {
-  "mot": "Ñeme",
-  "emoji": "🧗",
-  "sens": "oser, avoir l'audace (« gnémé »)",
-  "astuce": "« Gnémé » : dépasser la « gêne » pour oser.",
-  "leebu": "c1246"
- },
- {
-  "mot": "Liggéey",
-  "emoji": "🛠️",
-  "sens": "travail, labeur",
-  "astuce": "« Ligguéy » comme « ligue » : on travaille ensemble.",
-  "leebu": "c1086"
- },
- {
-  "mot": "Buur",
-  "emoji": "👑",
-  "sens": "roi, souverain",
-  "astuce": "« Buur » comme « bourg » : le roi règne sur le bourg.",
-  "leebu": "c873"
+  "mot": "Jikko",
+  "emoji": "🎭",
+  "sens": "caractère, tempérament",
+  "astuce": "« Jikko » rime avec « écho » : le caractère résonne dans tout ce qu'on fait.",
+  "leebu": "c941"
  },
  {
   "mot": "Yaakaar",
@@ -399,46 +483,88 @@
   "leebu": "c495"
  },
  {
-  "mot": "Njariñ",
-  "emoji": "🍊",
-  "sens": "utilité, profit (« ndjarign »)",
-  "astuce": "« Ndjarign » comme « jardin » : ce qui est utile porte des fruits.",
-  "leebu": "c2011"
+  "mot": "Mbokk",
+  "emoji": "👨🏾‍👩🏾‍👧🏾",
+  "sens": "parent, proche ; la parenté",
+  "astuce": "« Mbokk » comme « bloc » : la famille fait bloc.",
+  "leebu": "c195"
  },
  {
-  "mot": "Baax",
-  "emoji": "🌞",
-  "sens": "bonté, être bon (« baakh »)",
-  "astuce": "« Baakh » comme « bac » : la bonté se donne à pleins bacs.",
-  "leebu": "c111"
+  "mot": "Jub",
+  "emoji": "📏",
+  "sens": "droiture, être droit (« djoub »)",
+  "astuce": "« Djoub » comme « juste » : marcher sur le droit chemin.",
+  "leebu": "c715"
  },
  {
-  "mot": "Naqar",
-  "emoji": "🦪",
-  "sens": "chagrin, peine (« nakhar »)",
-  "astuce": "« Nakhar » comme « nacre » : de la peine naît parfois la perle.",
-  "leebu": "c1092"
+  "mot": "Jom",
+  "emoji": "🦁",
+  "sens": "dignité, sens de l'honneur",
+  "astuce": "« Jom » sonne comme « homme » : l'homme de jom reste debout, il ne plie pas.",
+  "leebu": "c947"
  },
  {
-  "mot": "Ñaq",
-  "emoji": "💦",
-  "sens": "sueur, labeur (« gnakh »)",
-  "astuce": "« Gnakh » : être « en nage » à force de travailler.",
-  "leebu": "c2075"
+  "mot": "Mag",
+  "emoji": "👴🏾",
+  "sens": "l'aîné, la personne âgée",
+  "astuce": "« Mag » comme « mage » : l'aîné a la sagesse du mage.",
+  "leebu": "c811"
  },
  {
-  "mot": "Yeewu",
-  "emoji": "⏰",
-  "sens": "s'éveiller, prendre conscience",
-  "astuce": "« Yéwou » comme le « youhou ! » qui réveille.",
-  "leebu": "c2068"
+  "mot": "Yem",
+  "emoji": "⚖️",
+  "sens": "mesure, juste milieu",
+  "astuce": "« Yem » comme « même » : chaque chose à la même mesure.",
+  "leebu": "c665"
  },
  {
-  "mot": "Xam-xam",
-  "emoji": "📚",
-  "sens": "savoir, connaissance (« kham-kham »)",
-  "astuce": "Redoublé comme quand on révise : « kham-kham », pour ne jamais oublier.",
-  "leebu": "c2578"
+  "mot": "Lor",
+  "emoji": "🪨",
+  "sens": "tort, dommage subi",
+  "astuce": "« Lor » comme « lourd » : le tort subi pèse lourd.",
+  "leebu": "c1719"
+ },
+ {
+  "mot": "Wóor",
+  "emoji": "🪨",
+  "sens": "être sûr, digne de confiance",
+  "astuce": "« Wóor » comme « voir » : on n'est sûr que de ce qu'on a vu.",
+  "leebu": "c1467"
+ },
+ {
+  "mot": "Nangu",
+  "emoji": "✅",
+  "sens": "accepter, consentir",
+  "astuce": "« Nangou » rime avec « genou » : on plie le genou, on accepte.",
+  "leebu": "c565"
+ },
+ {
+  "mot": "Liggéey",
+  "emoji": "🛠️",
+  "sens": "travail, labeur",
+  "astuce": "« Ligguéy » comme « ligue » : on travaille ensemble.",
+  "leebu": "c1086"
+ },
+ {
+  "mot": "Yiw",
+  "emoji": "🎁",
+  "sens": "bienfait, bonté, grâce",
+  "astuce": "« Yiw » comme le « youpi ! » de celui qui reçoit un bienfait.",
+  "leebu": "c166"
+ },
+ {
+  "mot": "Sagal",
+  "emoji": "🏵️",
+  "sens": "honorer, faire valoir",
+  "astuce": "« Sagal » commence comme « sage » : honorer quelqu'un, c'est le grandir.",
+  "leebu": "c1878"
+ },
+ {
+  "mot": "Ànd",
+  "emoji": "🔗",
+  "sens": "aller ensemble, s'unir",
+  "astuce": "« Ànd » comme « and » en anglais : et, ensemble.",
+  "leebu": "c580"
  },
  {
   "mot": "Dund",
@@ -455,6 +581,13 @@
   "leebu": "c2708"
  },
  {
+  "mot": "Jéem",
+  "emoji": "🎯",
+  "sens": "essayer, faire un effort",
+  "astuce": "« Jéem » comme « j'aime » : on essaie ce qu'on aime.",
+  "leebu": "c907"
+ },
+ {
   "mot": "Dëgër",
   "emoji": "🧱",
   "sens": "solide, ferme",
@@ -469,11 +602,11 @@
   "leebu": "c1901"
  },
  {
-  "mot": "Fullaay",
+  "mot": "Fulla",
   "emoji": "🔥",
   "sens": "détermination, volonté",
-  "astuce": "« Foullaay » comme « foulée » : avancer à grandes foulées.",
-  "leebu": "c947"
+  "astuce": "« Foulla » comme « foulée » : avancer à grandes foulées.",
+  "leebu": "c2066"
  },
  {
   "mot": "Xol",

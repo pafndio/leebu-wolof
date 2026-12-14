@@ -44,6 +44,8 @@ wolof-njaay-neena-web/
 ├── data/
 │   ├── citations.json      # 2 763 léebu (nettoyés, dédupliqués)
 │   └── mots.json           # 10 mots de sagesse par jour : sens, astuce, léebu d'exemple
+│                           #   (mots vérifiés dans le dictionnaire de J.-L. Diouf, Corporan,
+│                           #    CC BY-NC-SA 3.0 : ce fichier est partagé sous la même licence)
 ├── assets/
 │   ├── icons/              # Icônes de l'application
 │   ├── kente-band.jpg      # Bandeau kente de l'image de partage
