@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Wolof Njaay Neena — vidéo publicitaire</title>
+<!-- Animation image par image : render(t) dessine l'instant t (en secondes).
+     Enregistrée en MP4 par record.js. Format 1080 × 1920 (statut, story, TikTok). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --night: #1c2b33; --night-3: #16232a; --parchment: #f1e4c6; --ink: #2a2118; --ink-soft: #55483a;
+    --saffron: #e3a23c; --saffron-dim: #c78a2f; --brick: #a8442e; --green: #2f5d50; --cream: #f1e4c6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+  body { font-family: "Work Sans", sans-serif; color: var(--cream); position: relative; }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(135deg, rgba(241,228,198,0.04) 25%, transparent 25%, transparent 75%, rgba(241,228,198,0.04) 75%),
+      linear-gradient(45deg, rgba(241,228,198,0.04) 25%, transparent 25%, transparent 75%, rgba(241,228,198,0.04) 75%);
+    background-size: 90px 90px; background-position: 0 0, 45px 45px;
+  }
+  body::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 55% at 50% -8%, rgba(227,162,60,0.20), transparent 60%),
+      radial-gradient(100% 45% at 50% 108%, rgba(47,93,80,0.45), transparent 70%);
+  }
+  canvas#bg { position: absolute; inset: 0; z-index: 1; }
+  .layer { position: absolute; inset: 0; z-index: 2; perspective: 1800px; }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .hidden { opacity: 0; }
+
+  .kente { position: absolute; left: 0; right: 0; height: 64px; z-index: 5;
+    background: url("../../assets/kente-band.jpg") repeat-x; background-size: auto 64px; }
+  .kente.top { top: 0; } .kente.bottom { bottom: 0; }
+
+  /* Scène 1 : logo */
+  #s1 .logo { width: 300px; height: 300px; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.45)); }
+  #s1 h1 { font-family: "Fraunces", serif; font-weight: 700; font-size: 118px; line-height: 1.02; text-align: center; margin-top: 60px; letter-spacing: -1px; }
+  #s1 h1 span { display: inline-block; }
+  #s1 p { font-size: 50px; color: rgba(241,228,198,0.78); margin-top: 34px; text-align: center; }
+  #s1 p b { color: var(--saffron); font-weight: 600; }
+
+  /* Carte léebu */
+  .caption { position: absolute; left: 80px; right: 80px; text-align: center; font-family: "Fraunces", serif;
+    font-weight: 600; font-size: 74px; line-height: 1.12; }
+  .caption em { font-style: normal; color: var(--saffron); }
+  .card-wrap { position: absolute; left: 90px; right: 90px; top: 640px; transform-style: preserve-3d; }
+  .card { position: relative; background: var(--parchment); color: var(--ink); border-radius: 56px; overflow: hidden;
+    padding: 80px 74px 70px; box-shadow: 0 60px 120px -30px rgba(0,0,0,0.7), 0 20px 40px rgba(0,0,0,0.3); }
+  .weave { height: 26px; margin: 0 -74px; background-repeat: repeat-x; background-size: 62px 26px;
+    background-image: linear-gradient(135deg, var(--brick) 25%, transparent 25%), linear-gradient(-135deg, var(--brick) 25%, transparent 25%),
+      linear-gradient(45deg, var(--green) 25%, transparent 25%), linear-gradient(-45deg, var(--green) 25%, transparent 25%);
+    background-position: 0 0, 31px 0, 0 0, 31px 0; }
+  .weave.t { margin-top: -80px; margin-bottom: 56px; } .weave.b { margin-top: 56px; margin-bottom: -70px; }
+  .badge { display: inline-flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 600; color: var(--green);
+    background: rgba(47,93,80,0.1); border: 2px solid rgba(47,93,80,0.25); padding: 12px 26px; border-radius: 100px; margin-bottom: 40px; }
+  .card .q { font-family: "Fraunces", serif; font-weight: 600; font-size: 92px; line-height: 1.16; }
+  .card .tr { margin-top: 44px; font-size: 46px; line-height: 1.4; color: var(--ink-soft); font-style: italic;
+    border-left: 8px solid var(--saffron); padding-left: 30px; }
+  .glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,0.7), rgba(255,255,255,0) 55%); }
+
+  /* Scène 3 : paquet de cartes */
+  .mini { position: absolute; left: 50%; top: 50%; width: 620px; height: 400px; margin: -200px 0 0 -310px;
+    background: var(--parchment); color: var(--ink); border-radius: 40px; padding: 54px 50px; overflow: hidden;
+    font-family: "Fraunces", serif; font-weight: 600; font-size: 50px; line-height: 1.2;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6); border-top: 18px solid var(--brick); }
+  .mini:nth-child(3n+1) { border-top-color: var(--green); } .mini:nth-child(3n+2) { border-top-color: var(--saffron); }
+  .counter { position: absolute; left: 0; right: 0; text-align: center; font-family: "Fraunces", serif; }
+  .counter b { display: block; font-size: 220px; font-weight: 700; color: var(--saffron); line-height: 1; letter-spacing: -4px;
+    text-shadow: 0 20px 60px rgba(227,162,60,0.35); }
+  .counter span { display: block; font-size: 62px; font-weight: 600; margin-top: 10px; }
+
+  /* Scène 4 : téléphone */
+  .phone { position: absolute; left: 50%; top: 520px; width: 640px; height: 1330px; margin-left: -320px;
+    border-radius: 96px; background: #0b1114; padding: 22px; transform-style: preserve-3d;
+    box-shadow: 0 0 0 4px #2b3a41, 0 0 0 10px #0b1114, 0 80px 160px -30px rgba(0,0,0,0.8); }
+  .phone .screen { position: relative; width: 100%; height: 100%; border-radius: 76px; overflow: hidden; background: var(--night); }
+  .phone .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone .notch { position: absolute; top: 40px; left: 50%; width: 170px; height: 46px; margin-left: -85px; background: #0b1114; border-radius: 30px; z-index: 3; }
+  .chip { position: absolute; z-index: 6; display: flex; align-items: center; gap: 18px; padding: 24px 34px; border-radius: 30px;
+    background: rgba(28,43,51,0.92); border: 2px solid rgba(227,162,60,0.45); font-size: 38px; font-weight: 600;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7); }
+  .chip i { font-style: normal; font-size: 46px; }
+
+  /* Scène 5 : appel à l'action */
+  #s5 .logo { width: 220px; height: 220px; }
+  #s5 h2 { font-family: "Fraunces", serif; font-weight: 700; font-size: 104px; text-align: center; margin-top: 40px; line-height: 1.05; }
+  #s5 .tag { font-size: 48px; color: rgba(241,228,198,0.8); margin-top: 26px; text-align: center; }
+  #s5 .url { margin-top: 90px; padding: 44px 70px; border-radius: 120px; font-size: 74px; font-weight: 600; color: var(--night-3);
+    background: linear-gradient(160deg, #f3bd5a, var(--saffron) 45%, var(--saffron-dim));
+    box-shadow: 0 30px 70px -10px rgba(227,162,60,0.55), 0 2px 0 rgba(255,255,255,0.4) inset; position: relative; overflow: hidden; }
+  #s5 .url::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: var(--sheen, -40%);
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); transform: skewX(-18deg); }
+  #s5 .points { display: flex; gap: 22px; margin-top: 70px; flex-wrap: wrap; justify-content: center; padding: 0 60px; }
+  #s5 .points span { font-size: 42px; padding: 18px 32px; border-radius: 60px; border: 2px solid rgba(241,228,198,0.25); background: rgba(241,228,198,0.06); }
+  #s5 .install { margin-top: 64px; font-size: 44px; color: rgba(241,228,198,0.85); text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div class="kente top" id="kt"></div>
+<div class="kente bottom" id="kb"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="sun" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="22" fill="#1C2B33"/>
+      <circle cx="50" cy="46" r="20" fill="#F1E4C6"/>
+      <g class="rays" stroke="#F1E4C6" stroke-width="3.4" stroke-linecap="round">
+        <line x1="50" y1="20" x2="50" y2="12"/><line x1="28" y1="46" x2="20" y2="46"/><line x1="72" y1="46" x2="80" y2="46"/>
+        <line x1="33" y1="29" x2="27" y2="23"/><line x1="67" y1="29" x2="73" y2="23"/>
+      </g>
+      <rect x="44" y="60" width="12" height="24" rx="4" fill="#E3A23C"/>
+      <rect x="18" y="85" width="64" height="6" rx="3" fill="#A8442E"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Scène 1 -->
+<div class="layer center" id="s1">
+  <svg class="logo" id="s1logo"><use href="#sun"/></svg>
+  <h1 id="s1title"><span>Wolof</span> <span>Njaay</span><br><span>Neena</span></h1>
+  <p id="s1sub">La sagesse wolof, <b>chaque jour</b></p>
+</div>
+
+<!-- Scène 2 -->
+<div class="layer" id="s2">
+  <div class="caption" id="s2cap" style="top:300px">Chaque jour,<br>un <em>léebu</em> à méditer</div>
+  <div class="card-wrap" id="s2card">
+    <div class="card">
+      <div class="glare" id="s2glare"></div>
+      <div class="weave t"></div>
+      <span class="badge">✦ Léebu du jour</span>
+      <p class="q">Ndànk-ndànk mooy jàpp golo cib ñaay.</p>
+      <p class="tr" id="s2tr">« Petit à petit, on attrape le singe dans la brousse. »</p>
+      <div class="weave b"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Scène 3 -->
+<div class="layer" id="s3">
+  <div id="deck" style="position:absolute; left:0; right:0; top:560px; height:700px; transform-style:preserve-3d;">
+    <div class="mini">Teraanga du tuut.</div>
+    <div class="mini">Ku bëgg a gën, fotë na def liggéey.</div>
+    <div class="mini">Ku yàgg sa golo, du golo yàgg.</div>
+    <div class="mini">Lu mag, du njëkk ci bët.</div>
+    <div class="mini">Jamono rekk mooy jabar.</div>
+    <div class="mini">Teraanga neexal na Yàlla.</div>
+    <div class="mini">Ndànk-ndànk mooy jàpp golo cib ñaay.</div>
+  </div>
+  <div class="counter" id="s3count" style="top:1330px"><b id="s3num">0</b><span>léebu à découvrir</span></div>
+  <div class="caption" id="s3cap" style="top:260px">Toute la sagesse<br>de nos <em>anciens</em></div>
+</div>
+
+<!-- Scène 4 -->
+<div class="layer" id="s4">
+  <div class="caption" id="s4cap" style="top:200px"></div>
+  <div class="phone" id="phone">
+    <div class="screen">
+      <div class="notch"></div>
+      <img class="scr" src="shots/1-accueil.png" alt="">
+      <img class="scr" src="shots/2-explorer.png" alt="">
+      <img class="scr" src="shots/4-image.png" alt="">
+      <img class="scr" src="shots/5-rappel.png" alt="">
+    </div>
+  </div>
+  <div class="chip" id="chip"><i id="chipI"></i><span id="chipT"></span></div>
+</div>
+
+<!-- Scène 5 -->
+<div class="layer center" id="s5">
+  <svg class="logo" id="s5logo"><use href="#sun"/></svg>
+  <h2 id="s5title">Wolof Njaay Neena</h2>
+  <p class="tag" id="s5tag">Les proverbes du Sénégal, dans votre poche</p>
+  <div class="url" id="s5url">wolofnjaayneena.com</div>
+  <div class="points" id="s5pts"><span>Gratuit</span><span>Sans compte</span><span>Hors ligne</span></div>
+  <p class="install" id="s5inst">Ajoutez-la à votre écran d'accueil 📲</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DURATION = 24;
+  window.DURATION = DURATION;
+
+  /* ---------- outils ---------- */
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+  function easeIn(x) { return x * x * x; }
+  function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function back(x) { var c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+  function $(id) { return document.getElementById(id); }
+  function show(el, o, tf) { el.style.opacity = o; if (tf !== undefined) el.style.transform = tf; }
+  // visibilité d'une scène : entrée [a, a+fi], sortie [b-fo, b]
+  function life(t, a, b, fi, fo) { return Math.min(seg(t, a, a + fi), 1 - seg(t, b - fo, b)); }
+
+  /* ---------- fond 3D (même esprit que l'application) ---------- */
+  var cv = $("bg"), ctx = cv.getContext("2d"), W = 1080, H = 1920;
+  var pts = [], golden = Math.PI * (3 - Math.sqrt(5)), N = 420;
+  for (var i = 0; i < N; i++) {
+    var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = golden * i;
+    pts.push([Math.cos(a) * r, y, Math.sin(a) * r]);
+  }
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var COLORS = [[227,162,60],[168,68,46],[47,125,98],[241,228,198]];
+  var gems = [];
+  for (var g = 0; g < 26; g++) gems.push({
+    x: rnd() * 2 - 1, y0: rnd() * 3, z: 0.25 + rnd() * 0.75, size: 16 + rnd() * 26,
+    rx: rnd() * 6.28, ry: rnd() * 6.28, vrx: (rnd() - 0.5) * 1.2, vry: 0.4 + rnd() * 1.1,
+    vy: 0.05 + rnd() * 0.08, c: COLORS[Math.floor(rnd() * 4)]
+  });
+
+  function sphere(t, boost) {
+    var R = 470, cx = W / 2, cy = 640 + Math.sin(t * 0.5) * 20;
+    var ay = t * 0.32 + boost, ax = 0.4 + Math.sin(t * 0.3) * 0.08, f = 3.2;
+    var cy_ = Math.cos(ay), sy = Math.sin(ay), cx_ = Math.cos(ax), sx = Math.sin(ax);
+    var halo = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.4);
+    halo.addColorStop(0, "rgba(227,162,60,0.18)"); halo.addColorStop(1, "rgba(227,162,60,0)");
+    ctx.fillStyle = halo; ctx.fillRect(cx - R * 1.5, cy - R * 1.5, R * 3, R * 3);
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      var x = p[0] * cy_ - p[2] * sy, z = p[0] * sy + p[2] * cy_;
+      var yy = p[1] * cx_ - z * sx; z = p[1] * sx + z * cx_;
+      var s = f / (f - z), d = (z + 1) / 2, al = 0.12 + d * 0.62, sz = (2.4 + d * 4.6) * s;
+      ctx.fillStyle = d > 0.55 ? "rgba(227,162,60," + al + ")" : "rgba(241,228,198," + al * 0.7 + ")";
+      ctx.fillRect(cx + x * R * s - sz / 2, cy + yy * R * s - sz / 2, sz, sz);
+    }
+  }
+
+  function gem(gm, t, boost) {
+    var rx = gm.rx + gm.vrx * t, ry = gm.ry + gm.vry * t + boost * 2;
+    var cX = Math.cos(rx), sX = Math.sin(rx), cY = Math.cos(ry), sY = Math.sin(ry);
+    var s = gm.size * (0.5 + gm.z) * 1.6;
+    var yy = ((gm.y0 - gm.vy * t * (1 + gm.z)) % 3 + 3) % 3 - 1.5;
+    var cx = (gm.x * 0.56 + 0.5) * W, cy = (yy * 0.5 + 0.5) * H;
+    var v = [[0, -s, 0], [s * 0.62, 0, 0], [0, s, 0], [-s * 0.62, 0, 0]];
+    ctx.beginPath();
+    for (var i = 0; i < 4; i++) {
+      var y1 = v[i][1] * cX - v[i][2] * sX, z1 = v[i][1] * sX + v[i][2] * cX, x2 = v[i][0] * cY + z1 * sY;
+      if (i === 0) ctx.moveTo(cx + x2, cy + y1); else ctx.lineTo(cx + x2, cy + y1);
+    }
+    ctx.closePath();
+    var al = (0.12 + Math.abs(cX * cY) * 0.4) * (0.35 + gm.z * 0.65);
+    ctx.fillStyle = "rgba(" + gm.c.join(",") + "," + al + ")"; ctx.fill();
+    ctx.strokeStyle = "rgba(241,228,198," + al * 0.6 + ")"; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  function background(t) {
+    ctx.clearRect(0, 0, W, H);
+    // accélérations aux changements de scène
+    var boost = 0;
+    [3.0, 8.3, 11.3, 19.1].forEach(function (k) { boost += easeOut(seg(t, k, k + 1.2)) * 1.2; });
+    var sorted = gems.slice().sort(function (a, b) { return a.z - b.z; });
+    var i = 0;
+    for (; i < sorted.length && sorted[i].z < 0.55; i++) gem(sorted[i], t, boost);
+    sphere(t, boost);
+    for (; i < sorted.length; i++) gem(sorted[i], t, boost);
+  }
+
+  /* ---------- scènes ---------- */
+  var titleSpans = document.querySelectorAll("#s1title span");
+  var minis = document.querySelectorAll("#deck .mini");
+  var SCREENS = [
+    { src: "shots/1-accueil.png", cap: "Un <em>léebu</em> chaque jour", icon: "☀️", chip: "2 763 proverbes wolof" },
+    { src: "shots/2-explorer.png", cap: "Cherchez en <em>wolof</em><br>ou en français", icon: "🔎", chip: "Recherche instantanée" },
+    { src: "shots/4-image.png", cap: "Partagez-le en <em>image</em>", icon: "💬", chip: "Statut WhatsApp, story…" },
+    { src: "shots/5-rappel.png", cap: "Un <em>rappel</em> chaque jour", icon: "🔔", chip: "Notification quotidienne" }
+  ];
+
+  function rays(svg, t) {
+    var g = svg.querySelector("use");
+    svg.style.setProperty("--r", t);
+  }
+
+  function scene1(t) {
+    var L = life(t, 0, 3.3, 0.01, 0.5);
+    var el = $("s1"); el.style.opacity = L;
+    if (L <= 0) return;
+    var p = back(seg(t, 0.15, 1.0));
+    $("s1logo").style.transform = "translateY(" + (-40 * seg(t, 2.8, 3.3)) + "px) scale(" + (0.2 + 0.8 * p) + ") rotateY(" + ((1 - easeOut(seg(t, 0.15, 1.2))) * 180) + "deg)";
+    $("s1logo").style.opacity = seg(t, 0.15, 0.5);
+    titleSpans.forEach(function (s, i) {
+      var q = easeOut(seg(t, 0.7 + i * 0.16, 1.4 + i * 0.16));
+      s.style.opacity = q;
+      s.style.transform = "translateY(" + (80 * (1 - q)) + "px) rotateX(" + (-70 * (1 - q)) + "deg)";
+    });
+    var q = easeOut(seg(t, 1.5, 2.2));
+    show($("s1sub"), q, "translateY(" + (40 * (1 - q)) + "px)");
+  }
+
+  function scene2(t) {
+    var L = life(t, 3.0, 8.7, 0.3, 0.45);
+    $("s2").style.opacity = L > 0 ? 1 : 0;
+    if (L <= 0) return;
+    var cap = easeOut(seg(t, 3.0, 3.7)) * (1 - seg(t, 8.1, 8.5));
+    show($("s2cap"), cap, "translateY(" + (50 * (1 - easeOut(seg(t, 3.0, 3.7)))) + "px)");
+    var inP = easeOut(seg(t, 3.2, 4.2));
+    var outP = easeIn(seg(t, 8.0, 8.7));
+    var rotY = -100 * (1 - inP) + 100 * outP + Math.sin(t * 1.1) * 7 * inP;
+    var rotX = 16 * (1 - inP) + Math.cos(t * 0.9) * 5;
+    var ty = 120 * (1 - inP) - 60 * outP;
+    $("s2card").style.opacity = Math.min(seg(t, 3.2, 3.5), 1 - seg(t, 8.5, 8.7));
+    $("s2card").style.transform = "translateY(" + ty + "px) rotateX(" + rotX + "deg) rotateY(" + rotY + "deg) scale(" + (0.85 + 0.15 * inP) + ")";
+    $("s2glare").style.setProperty("--gx", (50 + Math.sin(t * 1.1) * 35) + "%");
+    $("s2glare").style.setProperty("--gy", (30 + Math.cos(t * 0.9) * 25) + "%");
+    var tr = easeOut(seg(t, 5.0, 5.9));
+    show($("s2tr"), tr, "translateX(" + (40 * (1 - tr)) + "px)");
+  }
+
+  function scene3(t) {
+    var L = life(t, 8.3, 11.7, 0.3, 0.4);
+    $("s3").style.opacity = L;
+    if (L <= 0) return;
+    var n = minis.length;
+    minis.forEach(function (m, i) {
+      var p = back(seg(t, 8.4 + i * 0.13, 9.2 + i * 0.13));
+      var spread = (i - (n - 1) / 2);
+      var fan = easeInOut(seg(t, 9.6, 10.6));
+      var rz = spread * 7 * fan + (1 - p) * 40;
+      var tx = spread * 70 * fan;
+      var tz = -Math.abs(spread) * 60 * fan + (1 - p) * -600;
+      var ry = Math.sin(t * 0.8 + i) * 8 + (1 - p) * 90;
+      m.style.opacity = seg(t, 8.4 + i * 0.13, 8.7 + i * 0.13);
+      m.style.zIndex = n - Math.abs(Math.round(spread));
+      m.style.transform = "translate3d(" + tx + "px," + (-(1 - p) * 300 + Math.abs(spread) * 18 * fan) + "px," + tz + "px) rotateZ(" + rz + "deg) rotateY(" + ry + "deg)";
+    });
+    var c = easeOut(seg(t, 9.0, 10.6));
+    $("s3num").textContent = Math.round(2763 * c).toLocaleString("fr-FR").replace(/ | /g, " ");
+    var ci = easeOut(seg(t, 8.9, 9.5));
+    show($("s3count"), ci, "translateY(" + (60 * (1 - ci)) + "px) scale(" + (0.8 + 0.2 * ci) + ")");
+    var cp = easeOut(seg(t, 8.5, 9.2));
+    show($("s3cap"), cp, "translateY(" + (40 * (1 - cp)) + "px)");
+  }
+
+  var lastIdx = -1;
+  function scene4(t) {
+    var L = life(t, 11.3, 19.4, 0.4, 0.5);
+    $("s4").style.opacity = L;
+    if (L <= 0) return;
+    var inP = easeOut(seg(t, 11.3, 12.4));
+    var outP = easeIn(seg(t, 18.9, 19.4));
+    var ry = -24 * (1 - inP) + Math.sin(t * 0.7) * 10 - 30 * outP;
+    var rx = 8 + Math.cos(t * 0.6) * 3;
+    $("phone").style.transform = "translateY(" + (260 * (1 - inP) + Math.sin(t * 1.2) * 10) + "px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) scale(" + (0.86 + 0.14 * inP - 0.1 * outP) + ")";
+    // 4 écrans de 1,8 s
+    var local = t - 11.9;
+    var idx = clamp(Math.floor(local / 1.8), 0, 3);
+    var within = local - idx * 1.8;
+    var scr = SCREENS[idx];
+    if (idx !== lastIdx) {
+      $("s4cap").innerHTML = scr.cap;
+      $("chipI").textContent = scr.icon;
+      $("chipT").textContent = scr.chip;
+      lastIdx = idx;
+    }
+    var sw = idx === 0 ? 1 : easeInOut(clamp(within / 0.5, 0, 1));
+    document.querySelectorAll(".scr").forEach(function (im, k) {
+      if (k === idx) { im.style.opacity = sw; im.style.transform = "translateX(" + (100 * (1 - sw)) + "px)"; im.style.zIndex = 2; }
+      else if (k === idx - 1) { im.style.opacity = 1; im.style.transform = "none"; im.style.zIndex = 1; }
+      else { im.style.opacity = 0; }
+    });
+    var cp = idx === 0 ? easeOut(seg(t, 11.6, 12.3)) : easeOut(clamp(within / 0.45, 0, 1));
+    var cOut = idx === 3 ? 1 - seg(t, 18.9, 19.3) : 1 - easeIn(clamp((within - 1.55) / 0.25, 0, 1));
+    show($("s4cap"), cp * cOut, "translateY(" + (40 * (1 - cp)) + "px)");
+    var chipP = back(clamp((within - 0.25) / 0.5, 0, 1));
+    var side = idx % 2 === 0 ? 1 : -1;
+    var chip = $("chip");
+    chip.style.left = side > 0 ? "560px" : "70px";
+    chip.style.top = (1220 + (idx % 2) * -420) + "px";
+    show(chip, clamp((within - 0.25) / 0.3, 0, 1) * cOut, "translateY(" + (Math.sin(t * 2) * 8) + "px) scale(" + chipP + ") rotate(" + (side * -3) + "deg)");
+  }
+
+  function scene5(t) {
+    var L = life(t, 19.1, 99, 0.5, 0.1);
+    $("s5").style.opacity = L;
+    if (L <= 0) return;
+    var lg = back(seg(t, 19.2, 20.0));
+    $("s5logo").style.transform = "scale(" + lg + ") rotateY(" + (Math.sin(t * 1.2) * 18) + "deg)";
+    var a = easeOut(seg(t, 19.5, 20.2)); show($("s5title"), a, "translateY(" + (50 * (1 - a)) + "px)");
+    var b = easeOut(seg(t, 19.8, 20.5)); show($("s5tag"), b, "translateY(" + (40 * (1 - b)) + "px)");
+    var u = back(seg(t, 20.3, 21.1));
+    var pulse = 1 + Math.max(0, Math.sin((t - 21.5) * 3)) * 0.03 * seg(t, 21.5, 22);
+    show($("s5url"), seg(t, 20.3, 20.6), "perspective(800px) rotateX(" + (40 * (1 - u)) + "deg) scale(" + (u * pulse) + ")");
+    $("s5url").style.setProperty("--sheen", (-40 + 180 * easeInOut(seg(t, 21.4, 22.4))) + "%");
+    var pts = document.querySelectorAll("#s5pts span");
+    pts.forEach(function (s, i) {
+      var q = back(seg(t, 21.0 + i * 0.15, 21.6 + i * 0.15));
+      show(s, seg(t, 21.0 + i * 0.15, 21.3 + i * 0.15), "scale(" + q + ")");
+    });
+    var ins = easeOut(seg(t, 21.9, 22.5)); show($("s5inst"), ins, "translateY(" + (30 * (1 - ins)) + "px)");
+  }
+
+  function kente(t) {
+    var a = easeOut(seg(t, 0.2, 1.0));
+    $("kt").style.transform = "translateY(" + (-64 * (1 - a)) + "px)";
+    $("kb").style.transform = "translateY(" + (64 * (1 - a)) + "px)";
+    $("kt").style.backgroundPosition = (-t * 60) + "px 0";
+    $("kb").style.backgroundPosition = (t * 60) + "px 0";
+    // fondu final
+    document.body.style.filter = "brightness(" + (1 - 0.9 * seg(t, 23.4, 24)) + ")";
+  }
+
+  window.render = function (t) {
+    background(t);
+    kente(t);
+    scene1(t); scene2(t); scene3(t); scene4(t); scene5(t);
+    // rayons du logo
+    document.querySelectorAll(".rays").forEach(function (r) {
+      r.setAttribute("transform", "rotate(" + (t * 25) + " 50 46)");
+    });
+  };
+
+  // aperçu en direct quand la page est ouverte dans un navigateur
+  window.ready = Promise.all([document.fonts.ready].concat(Array.prototype.map.call(document.images, function (im) {
+    return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; });
+  })));
+  if (!/[?&]record/.test(location.search)) {
+    var t0 = performance.now();
+    (function loop() { window.render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+</body>
+</html>
